@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { registerschema } from "../component/FormSchema/registerscheme";
+import { registerschema } from "../../component/registerschema/registerschema";
 
 import { useForm } from "react-hook-form";
 
@@ -10,7 +10,7 @@ function Register() {
 
      });
     
-    function OnSubmit1(data){
+    function OnSubmit(data){
         console.log(data);
         alert("register successs  .....");
         naviagte("/",{
@@ -23,7 +23,7 @@ function Register() {
      <div>
       
         <h1>OkOK REGISTRATION  PAGE</h1>
-     <form onSubmit={handleSubmit(OnSubmit1)} >
+     <form onSubmit={handleSubmit(OnSubmit)} >
      <input type="text" placeholder="enter you name " required  {...register("name")}/>
      <p>{errors.name?.message}</p>
      <input type="email" placeholder="enter you email" required {...register("email")}/>
@@ -40,3 +40,4 @@ function Register() {
 }
 
 export default Register;
+
