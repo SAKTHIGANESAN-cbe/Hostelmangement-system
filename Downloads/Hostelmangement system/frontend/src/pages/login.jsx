@@ -21,9 +21,9 @@ return(
    <form onClick={handlesubmit}>
    <div className="text-center text-black-300 ">Hostel login</div>
    <div className="text-center text-red-300 ">user name email : </div>
-   <input type="email" placeholder="email" required aria-label="email" value="email" > 
+   <input type="email" placeholder="email" required label="email" value="email" /> 
    <div className="text-center text-red-300 ">enter password  : </div>
-   <input type="password" placeholder="password" required aria-label="passowrd" value="password">
+   <input type="password" placeholder="password" required label="passowrd" value="password"/>
    <button type="submit" value="submit">submit</button> 
       
      </form>
@@ -32,7 +32,7 @@ return(
 
 
 
-    );
+   );
 
 
 }
