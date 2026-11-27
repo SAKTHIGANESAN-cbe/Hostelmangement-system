@@ -34,7 +34,7 @@ function Register() {
      <p>{errors.age?.message}</p>
      <button type="submit" >submit</button>
 
-     <div></div>
+     <div>   </div>
      </form>
      
   </div>
