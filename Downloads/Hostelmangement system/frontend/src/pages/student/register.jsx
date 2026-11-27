@@ -33,6 +33,8 @@ function Register() {
      <input type="number" placeholder="enter you age " required {...register("age")}/>
      <p>{errors.age?.message}</p>
      <button type="submit" >submit</button>
+
+     <div></div>
      </form>
      
   </div>
