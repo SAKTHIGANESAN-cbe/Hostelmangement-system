@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes} from "react-router-dom";
 
-import Adminregister from "./pages/admin/register";
+import Adminregister from "./pages/admin/adminregister";
 import Loginadmin from "./pages/admin/loginadmin";
 import Admindashboard from "./pages/admin/admindashboard";
 import Register from "./pages/student/register";
@@ -14,19 +14,19 @@ function App() {
   <BrowserRouter>
   <Routes>
   
-  <Route path="/admin" element={<Adminregister/>} >
-  
-  <Route path="loginadmin" element={<Loginadmin/>} />
-  <Route path="/admindashboard" element={<Admindashboard/>}/>
-  
-  </Route>
+         <Route path="/admin" element={<Adminregister/>} />
+         <Route path="/admin/loginadmin" element={<Loginadmin/>}/>
+         <Route path="/admin/admindashboard" element={<Admindashboard/>}/>
   
 
-  <Route path="/student" element={<Register/>}>
-  <Route path="login" element={<Login/>} />
-  <Route path="/dashboard" element={<Dashboard/>}/>
+          <Route path="/" element={<Register/>} />
+
   
-  </Route>
+  <Route path="login" element={<Login/>} />
+         
+  <Route path="/student/register" element={<Register/>} />
+  <Route path="/student/login" element={<Login/>} />
+  <Route path="/student/dashboard" element={<Dashboard/>} />
   </Routes>
   
   </BrowserRouter>

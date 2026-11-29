@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useLocation, useNavigate } from "react-router";
+
 
 function Login()
 {
@@ -10,14 +12,23 @@ const [logindata,setLogindata] = useState({
 
 
 });
-
-  function handlesubmit(e){
-   e.preventDefault;
+const navigate = useNavigate();
+const loaction = useLocation();
+function handlesubmit(e){
+   e.preventDefault();
+  const checkdata = loaction.state;
+  if(logindata.email===checkdata?.email && logindata.password===checkdata?.password){
+   navigate("/student/dashboard",
+      {
+         state: logindata,
+      }
+   );
+  };
+  
    console.log(logindata);
 }   
 
 function handlechange(e){
-   e.preventDefault();
      setLogindata({...logindata,
      [e.target.name]:e.target.value
    });
@@ -30,12 +41,12 @@ return(
       
    
       <p>Book your room and enjoy</p>
-      <form onClick={handlesubmit}>
+      <form onSubmit={handlesubmit}>
       <div className="text-center text-black-300 ">Hostel login</div>
       <div className="text-center text-red-300 ">user name email : </div>
-      <input type="email"  placeholder="enter email" required value="email" onChange={handlechange}/> 
+      <input type="email" name="email" placeholder="enter email" required value={logindata.email} onChange={handlechange}/> 
       <div className="text-center text-red-300 ">enter password  : </div>
-      <input type="password" placeholder="enter password" required  value="password"  onChange={handlechange}/>
+      <input type="password" name="password" placeholder="enter password" required value={logindata.password} onChange={handlechange}/>
      <button type="submit" >submit</button> 
       
      </form>

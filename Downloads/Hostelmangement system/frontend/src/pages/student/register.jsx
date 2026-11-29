@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { registerschema } from "../../component/registerschema/registerschema";
-
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 function Register() {
-     const naviagte = useNavigate();
+     const navigate = useNavigate();
      const {register,handleSubmit,formState:{errors}} = useForm({
      resolver :zodResolver(registerschema)
 
@@ -13,7 +13,7 @@ function Register() {
     function OnSubmit(data){
         console.log(data);
         alert("register successs  .....");
-        naviagte("/",{
+        navigate("/student/login",{
             state:data,
         })
 }
