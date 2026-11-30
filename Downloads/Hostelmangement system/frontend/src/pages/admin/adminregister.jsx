@@ -18,17 +18,20 @@ function Adminregister() {
      <div>
          <div className="w-full max-w-md bg-white rounded-xl shadow-md border border-slate-200 p-6 sm:p-8" >
       <form onSubmit={handleSubmit(onsubmit)}>
+        //! Email : 
         <input type="email" placeholder="enter email" 
         className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 "
         {...register("email")} />
         {errors.email && <p className="mt-1 text-xs text-red-600" >{errors.email.message}</p>}
-
+        
+        //! phone :  
         <input type="tel" placeholder="enter phone" 
         className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 "
         {...register("phone")} />
         {errors.phone && <p className="mt-1 text-xs text-red-600" >{errors.phone.message}</p>}
         
         
+        //! password : 
         <input type="password" placeholder="enter password" 
         className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 "
         {...register("password")} />
