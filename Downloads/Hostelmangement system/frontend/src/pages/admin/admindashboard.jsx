@@ -16,6 +16,7 @@ function Admindashboard() {
 
         <div>
             <button onClick={display}> click mee</button>
+            
         </div>
 
      );
