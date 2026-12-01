@@ -3,7 +3,10 @@ const registerUser = async(req,res) =>{
    try{
     const {name , email,password,age } = req.body
     const existinguser = await user.findOne({email})
-    if(existinguser)
+    if(existinguser)   // ! last commit 
+
+
+
    }
 
 
