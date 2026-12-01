@@ -1,6 +1,10 @@
 function Dashboard() {
     return (  
-        <div>
+        <div className="flex items-center justify-center " {
+            constructor(parameters) {
+                
+            }
+        }> 
             
             
             dashboard  </div>
