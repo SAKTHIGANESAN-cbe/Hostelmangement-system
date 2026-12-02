@@ -43,11 +43,11 @@ function Loginadmin() {
                 <div className="text-2xl font-bold text-center text-slate-800 mb-6 tracking-tight">ADMIN LOGIN</div>
 
             <form onSubmit={handlesubmit}> 
-              //! email :
+             {/*//! email :*/}
                 <input type="email" name="email" placeholder="email" value={logindata.email} className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg" onChange={handlechange} />
-              //! phone :
+             {/*//! phone :*/}
                 <input type="tel" name="phone" placeholder="phone" value={logindata.phone} className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg"  onChange={handlechange} />
-              //! password :
+            {/*//! password  :*/}
                 <input type="password" name="password" placeholder="password" value={logindata.password}  className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg" onChange={handlechange} />
                 <button type="submit" className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm rounded-lg shadow-sm transition cursor-pointer mt-2" >Submit   ...</button>
 
