@@ -26,27 +26,28 @@ function Register() {
         <h1 className="text-2xl font-bold text-center text-slate-800 mb-6 tracking-tight">OkOK REGISTRATION  PAGE</h1>
      
       <form onSubmit={handleSubmit(OnSubmit)} >
-        //!name :
+     {/*//! name  : */}
       <input type="text" placeholder="enter you name " 
       required  className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg transition"  
       {...register("name")}/>
      <p className="text-xs text-red-600 mt-1 min-h-[1rem]">{errors.name?.message}</p>
 
 
-     //! email :
+    
+     {/*//! email : */}
      <input type="email" placeholder="enter you email" 
      required className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg transition" 
      {...register("email")}/>
      <p className="text-xs text-red-600 mt-1 min-h-[1rem]">{errors.email?.message}</p>
 
 
-     //! password :
+      {/*//! password : */}
      <input type="password" placeholder="enter you password" 
      required className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg transition" 
       {...register("password")} />
      <p className="text-xs text-red-600 mt-1 min-h-[1rem]">{errors.password?.message}</p>
 
-     // ! number : 
+      {/*//! number  : */}
      <input type="number" 
      placeholder="enter you age " required
      className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg transition" 

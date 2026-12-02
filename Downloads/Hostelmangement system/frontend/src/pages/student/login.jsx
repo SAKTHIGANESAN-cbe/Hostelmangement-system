@@ -48,18 +48,18 @@ return(
       {/* <div className="text-base font-semibold text-center text-slate-700" >Hostel login</div> */}
       {/* <div className="text-center text-red-300 ">user name email : </div>
       */}
-      //! email :
+      {/*//! email :*/}
        <input type="email" name="email" placeholder="enter email" required 
        className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
        value={logindata.email} onChange={handlechange}/> 
 
-       // ! password : 
+      {/*//! password :*/}
       { /*<div className="text-center text-red-300 ">enter password  : </div> */}
       <input type="password" name="password" placeholder="enter password" required 
       className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
 
       value={logindata.password} onChange={handlechange}/>
-       // ! button :
+      {/*//! button l :*/}
      <button type="submit"
      className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700  text-white font-semibold text-sm rounded-lg shadow-sm transition cursor-pointer mt-2" >submit</button> 
       
