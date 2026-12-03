@@ -22,7 +22,7 @@ const registerUser = async(req,res) =>{
    }
    if(error res.status(400)).json({
             success:false,   
-            message : "email already exists"
+            message : "email already exists   "
 
 
    
