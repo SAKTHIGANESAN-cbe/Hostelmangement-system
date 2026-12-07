@@ -17,7 +17,7 @@ const loaction = useLocation();
 function handlesubmit(e){
    e.preventDefault();
   const checkdata = loaction.state;  // ! to check data from register
-  if(logindata.email===checkdata?.email && logindata.password===checkdata?.password){
+  if(logindata.email===checkdata.email && logindata.password===checkdata.password){
    navigate("/student/dashboard",
       {
          state: logindata,
