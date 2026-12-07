@@ -17,7 +17,7 @@ const registeradmin = async(req,res) => {
             })
         }
 
-        const hasedpassword = await bcrypt.hash(password,10);
+        const hashedpassword = await bcrypt.hash(password,10);
         const data = new admin({
             name,
             email,
