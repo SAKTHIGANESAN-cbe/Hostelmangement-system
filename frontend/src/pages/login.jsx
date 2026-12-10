@@ -1,79 +1,48 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API from "../components/api";
-import { jwtDecode } from "jwt-decode";
 
 function Login() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ email: "", password: "" });
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
 
-  const handleChange = (event) => {
-    setForm({ ...form, [event.target.name]: event.target.value });
-  };
-
-  const handleSubmit = async (event) => {
+  const submit = async (event) => {
     event.preventDefault();
     setError("");
-    setLoading(true);
     try {
-      const response = await API.post("/api/auth/login", form);
-      if (response.data.success) {
-        localStorage.setItem("token", response.data.token);
-        localStorage.setItem("pulsework-user", JSON.stringify(response.data.user));
-        const decoded = jwtDecode(response.data.token);
-        navigate(decoded.role === "admin" ? "/admin/dashboard" : "/dashboard");
-      }
+      const response = await API.post("/api/auth/login", { email, password });
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      navigate("/dashboard");
     } catch (requestError) {
-      setError(requestError.response?.data?.message || "Unable to sign in. Check the server and try again.");
-    } finally {
-      setLoading(false);
+      setError(requestError.response?.data?.message || "Login failed");
     }
   };
 
-  const continueDemo = () => {
-    localStorage.setItem("token", "demo-session");
-    localStorage.setItem("pulsework-user", JSON.stringify({ name: "Alex Morgan", email: "alex@pulsework.com" }));
+  const demo = () => {
+    localStorage.setItem("token", "demo");
+    localStorage.setItem("user", JSON.stringify({ name: "Student" }));
     navigate("/dashboard");
   };
 
   return (
-    <div className="auth-page">
-      <section className="auth-brand-panel">
-        <Link className="auth-brand" to="/">
-          <span className="brand-mark">P</span>
-          <span>Pulsework</span>
-        </Link>
-        <div className="auth-hero">
-          <p className="auth-kicker">One workspace. Every team.</p>
-          <h2>Turn plans into <span>progress.</span></h2>
-          <p>Projects, tasks, and conversations stay in sync so your team can focus on work that matters.</p>
-        </div>
-      </section>
-      <main className="auth-form-panel">
-        <form className="auth-card" onSubmit={handleSubmit}>
-          <p className="eyebrow">Welcome back</p>
-          <h1>Sign in to Pulsework</h1>
-          {error && <div className="form-error">{error}</div>}
-          <label>
-            Email
-            <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" required />
-          </label>
-          <label>
-            Password
-            <input type="password" name="password" value={form.password} onChange={handleChange} placeholder="Enter your password" required />
-          </label>
-          <button className="primary-button full" type="submit" disabled={loading}>
-            {loading ? "Signing in..." : "Sign in"}
-          </button>
-          <button className="secondary-button full" type="button" onClick={continueDemo}>
-            Continue with demo workspace
-          </button>
-          <p className="auth-switch">New to Pulsework? <Link to="/register">Create an account</Link></p>
-        </form>
-      </main>
-    </div>
+    <main className="auth-page">
+      <form className="auth-box" onSubmit={submit}>
+        <h1>Login</h1>
+        {error && <p className="error">{error}</p>}
+        <label>Email
+          <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+        </label>
+        <label>Password
+          <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+        </label>
+        <button type="submit">Login</button>
+        <button type="button" onClick={demo}>Demo login</button>
+        <p><Link to="/register">Create account</Link></p>
+      </form>
+    </main>
   );
 }
 
