@@ -17,7 +17,7 @@ function Login() {
       localStorage.setItem("user", JSON.stringify(response.data.user));
       navigate("/dashboard");
     } catch (requestError) {
-      setError(requestError.response?.data?.message || "Login failed");
+      setError(response?.data?.message || "Login failed");
     }
   };
 
